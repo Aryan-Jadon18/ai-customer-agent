@@ -1,0 +1,229 @@
+AI Customer Support Agent for Shopify
+
+MVP Requirements Document (March Build Plan)
+
+Author: AJ Goal: Build a focused MVP that automates the most common
+ecommerce support questions for Shopify stores.
+
+------------------------------------------------------------------------
+
+PRODUCT VISION
+
+Provide Shopify store owners with a simple AI support agent that
+automatically answers common customer questions such as: - Order
+tracking - Return/refund policy questions - Product information queries
+
+The product should reduce repetitive support work and allow store owners
+to resolve customer queries instantly without hiring more support staff.
+
+------------------------------------------------------------------------
+
+TARGET USERS
+
+Primary users: Small to medium Shopify store owners (1–10 employees).
+
+Typical characteristics: - 10–100 support messages per day - Limited
+support staff - Want cheaper alternatives to tools like Zendesk,
+Gorgias, or Intercom - Comfortable installing Shopify apps
+
+------------------------------------------------------------------------
+
+CORE PROBLEM
+
+Ecommerce stores receive repetitive questions daily such as: - “Where is
+my order?” - “Can I return this item?” - “Do you ship internationally?”
+
+These messages consume time and require manual responses from store
+owners or support staff.
+
+The MVP should automatically answer these repetitive questions using AI
+and store data.
+
+------------------------------------------------------------------------
+
+MVP FEATURE SET
+
+1.  Shopify Integration
+
+The system must connect with Shopify stores and retrieve:
+
+-   Order data
+-   Tracking information
+-   Product catalog
+-   Store policies
+
+Required capabilities: - Shopify OAuth installation - Access to order
+status - Access to product metadata
+
+------------------------------------------------------------------------
+
+2.  AI Support Agent
+
+An AI assistant capable of answering customer questions using:
+
+-   Store policy documents
+-   Order data
+-   Product information
+
+Core capabilities:
+
+-   Natural language question understanding
+-   AI-generated response
+-   Context awareness
+-   Retrieval of relevant store information
+
+Example interaction:
+
+Customer: Where is my order?
+
+AI response: Your order #4291 was shipped yesterday. Expected delivery:
+March 14. Tracking link:
+
+------------------------------------------------------------------------
+
+3.  Website Chat Widget
+
+A simple chat interface embedded on the ecommerce website.
+
+Features:
+
+-   Floating chat bubble
+-   Customer message input
+-   AI-generated responses
+-   Minimal UI
+
+Goal: Customers can instantly ask questions and receive automated
+responses.
+
+------------------------------------------------------------------------
+
+4.  Knowledge Base Input
+
+Store owners must be able to provide key support information such as:
+
+-   Shipping policy
+-   Return policy
+-   FAQ content
+
+This data will be used by the AI to generate accurate responses.
+
+Simple input methods: - Text input fields - Document upload - URL
+ingestion
+
+------------------------------------------------------------------------
+
+5.  Human Escalation System
+
+If the AI cannot confidently answer a question, the system must:
+
+-   Escalate the message to the store owner
+-   Mark the conversation as unresolved
+
+Escalation triggers:
+
+-   Low AI confidence
+-   Complex requests
+-   Refund approval cases
+
+------------------------------------------------------------------------
+
+6.  Admin Dashboard
+
+A simple dashboard for store owners.
+
+Functions:
+
+-   View customer conversations
+-   View AI responses
+-   Respond manually if needed
+-   Monitor unresolved tickets
+
+Dashboard sections:
+
+-   Conversations
+-   Settings
+-   Knowledge base management
+
+------------------------------------------------------------------------
+
+NON-FUNCTIONAL REQUIREMENTS
+
+1.  Setup Time
+
+Store installation and configuration must take less than 5 minutes.
+
+Steps:
+
+1.  Install Shopify app
+2.  Enter store policies
+3.  Enable chat widget
+
+------------------------------------------------------------------------
+
+2.  Response Speed
+
+AI responses should be delivered within 2–5 seconds.
+
+------------------------------------------------------------------------
+
+3.  Reliability
+
+The system must gracefully handle errors such as:
+
+-   API failures
+-   missing order information
+-   incomplete customer data
+
+Fallback response:
+
+“I couldn’t find that information right now. Let me forward this to a
+support agent.”
+
+------------------------------------------------------------------------
+
+TECHNICAL STACK (INITIAL)
+
+Frontend: Next.js
+
+Backend: Node.js + Express
+
+Database: MySQL
+
+AI Layer: OpenAI API
+
+Hosting: AWS or Vercel
+
+------------------------------------------------------------------------
+
+OUT OF SCOPE FOR MVP
+
+The following features should NOT be included in the first version:
+
+-   Multi-channel messaging (WhatsApp, Instagram)
+-   Advanced analytics dashboards
+-   Full helpdesk system
+-   Team collaboration tools
+-   CRM features
+-   Advanced automation workflows
+
+------------------------------------------------------------------------
+
+SUCCESS METRICS
+
+The MVP will be considered successful if:
+
+-   AI resolves at least 40–60% of support questions automatically
+-   Setup time is under 5 minutes
+-   Store owners report reduced manual support workload
+
+------------------------------------------------------------------------
+
+NEXT PHASE (POST-MVP)
+
+Future improvements may include:
+
+-   WhatsApp integration
+-   Instagram DM automation
+-   Advanced analytics
+-   AI training optimization
+-   Multi-store management
