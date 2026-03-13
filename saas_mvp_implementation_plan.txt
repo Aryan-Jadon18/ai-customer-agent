@@ -1,0 +1,93 @@
+AI Customer Support Agent for Shopify MVP Implementation Plan
+
+Goal Build a working MVP in about 4 weeks that can automatically answer
+common ecommerce support questions such as: - Order tracking -
+Return/refund questions - Product information
+
+Core Tech Stack
+
+Backend Node.js Express.js
+
+Frontend Next.js
+
+Database MySQL
+
+AI Layer OpenAI API
+
+Shopify Integration Shopify Developer Platform Required APIs: - OAuth
+install - Orders API - Products API - Webhooks
+
+Hosting Frontend: Vercel Backend: AWS or Railway Database: Managed MySQL
+
+System Architecture
+
+1.  Shopify App Installed by store owner. Handles OAuth installation and
+    store authentication. Stores shop information in database.
+
+2.  Chat Widget Small script embedded on ecommerce store website.
+
+Functions: - chat bubble UI - customer message input - send message to
+backend - display AI response
+
+3.  Backend API
+
+Responsibilities: - process customer message - retrieve store
+information - query order data - generate AI response - store
+conversation history
+
+Message flow:
+
+Customer message → Backend API → Retrieve order/product data → Send
+prompt to AI → Return response to chat widget
+
+4.  Admin Dashboard
+
+Store owner can: - view conversations - respond manually - edit
+knowledge base - configure settings
+
+Development Path
+
+Phase 1 – Shopify App Setup (2–3 days) - Create Shopify developer
+account - Implement OAuth install flow - Save store data in database
+
+Phase 2 – Chat Widget (3–4 days) - Build simple chat bubble UI - Send
+messages to backend - Display responses
+
+Phase 3 – AI Response Engine (4–5 days) - Receive customer message -
+Build prompt for AI - Send request to OpenAI - Return generated answer
+
+Phase 4 – Shopify Order Lookup (2–3 days) - Integrate Shopify Orders
+API - Retrieve tracking data - Include order information in AI prompt
+
+Phase 5 – Knowledge Base (2–3 days) Store owner can add: - return
+policy - shipping policy - FAQs
+
+Data stored in database and used by AI.
+
+Phase 6 – Admin Dashboard (3–4 days) Pages: - conversations - knowledge
+base editor - settings
+
+Phase 7 – Human Escalation (1–2 days) If AI cannot answer: - mark
+conversation unresolved - notify store owner - allow manual response
+
+Timeline
+
+Week 1 Shopify app setup and authentication
+
+Week 2 Chat widget and AI response engine
+
+Week 3 Order lookup and knowledge base
+
+Week 4 Dashboard, escalation, and testing
+
+Key Technical Concept
+
+Use Retrieval Augmented Generation (RAG)
+
+Flow: User question → Retrieve relevant store information → Send to AI →
+Generate response
+
+Immediate Next Step
+
+Create a Shopify developer account Create a Shopify app Implement OAuth
+installation flow
