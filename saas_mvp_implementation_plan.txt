@@ -10,6 +10,7 @@ Backend Node.js Express.js
 
 Frontend Next.js
 
+
 Database MySQL
 
 AI Layer OpenAI API
