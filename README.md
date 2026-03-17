@@ -65,3 +65,21 @@ Requirements:
 - Connect route to server.js
 
 Keep separation of routes and controllers.
+---
+Create an AI service using OpenAI API.
+
+Requirements:
+- Create /services/aiService.js
+- Function: generateResponse(message)
+- Use OpenAI API
+- Prompt:
+  "You are an ecommerce support agent. Answer clearly."
+
+- Return AI-generated text
+
+Update chatController:
+- call generateResponse()
+- return real AI reply instead of dummy
+
+Use async/await and handle errors.
+---
