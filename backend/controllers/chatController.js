@@ -1,12 +1,19 @@
-const handleChat = (req, res) => {
-  const { storeId, message, customer } = req.body;
+const { generateResponse } = require('../services/aiService');
 
-  // Dummy response
-  const reply = {
-    reply: "This is a test AI response"
-  };
+const handleChat = async (req, res) => {
+  try {
+    const { storeId, message, customer } = req.body;
 
-  res.json(reply);
+    const replyText = await generateResponse(message);
+
+    const reply = {
+      reply: replyText
+    };
+
+    res.json(reply);
+  } catch (error) {
+    res.status(500).json({ error: 'Internal server error' });
+  }
 };
 
 module.exports = {
