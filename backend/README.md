@@ -8,15 +8,27 @@
 npm install
 ```
 
-2. Set up environment variables:
+2. Set up MySQL database:
 
-Copy `.env.example` to `.env` and add your OpenAI API key:
+- Install MySQL server
+- Create a database user and database
+- Run the SQL script to create tables:
+
+```bash
+mysql -u your_user -p < config/init.sql
+```
+
+3. Set up environment variables:
+
+Copy `.env.example` to `.env` and configure:
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` and set `OPENAI_API_KEY=your_actual_api_key`.
+Edit `.env` with your values:
+- `OPENAI_API_KEY`
+- `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
 
 ## Run
 
