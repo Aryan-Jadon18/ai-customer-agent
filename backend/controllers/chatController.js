@@ -1,5 +1,6 @@
 const { generateResponse } = require('../services/aiService');
 const { getConversationId, createConversation, saveMessage } = require('../models/dbModels');
+const { getOrderDetails } = require('../services/orderService');
 
 const handleChat = async (req, res) => {
   try {
@@ -12,7 +13,14 @@ const handleChat = async (req, res) => {
 
     await saveMessage(conversationId, 'user', message);
 
-    const replyText = await generateResponse(message);
+    // Check if message contains order-related keywords
+    const lowerMessage = message.toLowerCase();
+    let orderDetails = null;
+    if (lowerMessage.includes('order') || lowerMessage.includes('tracking') || lowerMessage.includes('delivery')) {
+      orderDetails = getOrderDetails(customer.email);
+    }
+
+    const replyText = await generateResponse(message, orderDetails);
 
     await saveMessage(conversationId, 'assistant', replyText);
 
