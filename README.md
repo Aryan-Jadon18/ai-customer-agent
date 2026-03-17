@@ -102,3 +102,26 @@ Create model functions to:
 Update chatController:
 - store both messages in DB
 ---
+5th prompt: 
+Enhance chat logic:
+
+If message contains:
+- "order"
+- "tracking"
+- "delivery"
+
+Then:
+- call mock function getOrderDetails()
+
+Create service:
+- /services/orderService.js
+
+Return dummy order:
+{
+  orderId: "1234",
+  status: "Shipped",
+  delivery: "2 days"
+}
+
+Include this data in AI prompt.
+---
