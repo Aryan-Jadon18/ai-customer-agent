@@ -83,3 +83,22 @@ Update chatController:
 
 Use async/await and handle errors.
 ---
+4th prompt:
+Setup MySQL connection in Node.js.
+
+Requirements:
+- Create config/db.js
+- Use mysql2 package
+- Connect using environment variables
+
+Create tables:
+- conversations
+- messages
+
+Create model functions to:
+- save user message
+- save AI response
+
+Update chatController:
+- store both messages in DB
+---
