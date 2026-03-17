@@ -14,3 +14,54 @@ Week 3
 Admin dashboard
 Human escalation
 First internal testing
+=============================================
+Prompts:
+---
+1st: 
+Create a Node.js + Express backend project structure using JavaScript (no TypeScript).
+
+Folder structure:
+
+/backend
+  /controllers
+  /routes
+  /services
+  /models
+  /config
+  server.js
+
+Requirements:
+- Use express
+- Use dotenv
+- Setup basic server in server.js
+- Add JSON middleware
+- Add a test route GET /health that returns "OK"
+
+Keep code minimal and clean.
+
+---
+
+2nd:
+Create a POST /api/chat route in Express.
+
+Requirements:
+- Accept JSON body:
+  {
+    "storeId": "string",
+    "message": "string",
+    "customer": {
+      "email": "string",
+      "name": "string"
+    }
+  }
+
+- Create controller: chatController.js
+- Route file: chatRoutes.js
+- Return dummy response:
+  {
+    "reply": "This is a test AI response"
+  }
+
+- Connect route to server.js
+
+Keep separation of routes and controllers.
