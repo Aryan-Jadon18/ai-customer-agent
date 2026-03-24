@@ -36,7 +36,7 @@ const handleChat = async (req, res) => {
       }
     }
 
-    // Step 5: Generate AI response with order context
+    // Step 5: Generate AI response with order context (only if order query)
     const replyText = await generateResponse(message, orderData);
 
     // Step 6: Save AI response

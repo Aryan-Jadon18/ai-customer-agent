@@ -11,24 +11,17 @@ const openai = new OpenAI({
  * @returns {string} AI-generated response
  */
 async function generateResponse(message, orderData = null) {
-  // Fallback responses for demo purposes
-  const fallbackResponses = [
-    "Thank you for your message. I'm here to help with your order.",
-    "I understand you're looking for assistance. How can I help you today?",
-    "Thanks for reaching out. I'm processing your request.",
-    "I appreciate you contacting us. Let me assist you with that.",
-    "Hello! I'm here to help. What can I do for you today?"
-  ];
+  let systemPrompt = `You are a professional ecommerce support agent.
 
-  let systemPrompt = `You are a professional ecommerce customer support agent.
+Rules:
+- Be direct and helpful
+- No unnecessary greetings
+- No generic filler like 'I appreciate you contacting us'
+- Answer based on user intent
+- If user says 'hello' → respond briefly and ask what they need
+- If user asks for help → ask a specific follow-up question
 
-Instructions:
-- Be concise and direct
-- Do NOT greet unnecessarily
-- Do NOT hallucinate information
-- If data is missing, say you will check with support
-- Give direct answers only
-- Be helpful and professional`;
+Keep responses short and useful.`;
 
   // Add order context if available
   if (orderData) {
@@ -50,18 +43,23 @@ Order Information:
       ],
     });
 
-    return completion.choices[0].message.content;
+    const response = completion.choices[0].message.content;
+
+    // Only use fallback if response is empty
+    if (!response || response.trim() === '') {
+      return 'I apologize, but I couldn\'t generate a response. Please try rephrasing your question.';
+    }
+
+    return response;
   } catch (error) {
     console.error('OpenAI API Error:', error.message);
 
-    // Return contextual fallback response
-    let fallback = fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
-
+    // Use fallback only when OpenAI fails
     if (orderData) {
-      fallback = `Your order ${orderData.orderId} is ${orderData.status} and will be delivered in ${orderData.deliveryDate}. You can track it here: ${orderData.trackingLink}`;
+      return `Your order ${orderData.orderId} is ${orderData.status} and will be delivered in ${orderData.deliveryDate}. You can track it here: ${orderData.trackingLink}`;
+    } else {
+      return 'I apologize, but I\'m having trouble processing your request right now. Please try again in a moment.';
     }
-
-    return fallback;
   }
 }
 
