@@ -5,7 +5,11 @@
       "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Hello\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
       "Read(//tmp/**)",
       "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"I need help\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
-      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Where is my order 1234?\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")"
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Where is my order 1234?\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Where is my order?\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Track my shipment\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
+      "Bash(npx kill-port:*)",
+      "Bash(curl -s http://localhost:3000/health)"
     ]
   }
 }
