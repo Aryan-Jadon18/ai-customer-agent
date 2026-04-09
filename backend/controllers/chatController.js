@@ -24,22 +24,23 @@ const handleChat = async (req, res) => {
     // Step 3: Extract order information from message
     const orderInfo = extractOrderInfo(message, customer.email);
 
-    let orderData = null;
+    let replyText;
 
-    // Step 4: If it's an order query, get order details
     if (orderInfo.isOrderQuery) {
-      try {
-        orderData = getOrderDetails(orderInfo.orderId, orderInfo.email);
-      } catch (error) {
-        console.error('Error fetching order details:', error);
-        // Continue without order data - will use fallback response
+      if (orderInfo.orderId) {
+        // Order query with ID — fetch data and let AI respond
+        const orderData = getOrderDetails(orderInfo.orderId, orderInfo.email);
+        replyText = await generateResponse(message, orderData);
+      } else {
+        // Order query without ID — skip AI, ask for order ID directly
+        replyText = 'Please share your order ID or the email used for the order so I can check.';
       }
+    } else {
+      // Non-order query — call AI normally
+      replyText = await generateResponse(message, null);
     }
 
-    // Step 5: Generate AI response with order context (only if order query)
-    const replyText = await generateResponse(message, orderData);
-
-    // Step 6: Save AI response
+    // Step 4: Save AI response
     await saveMessage(conversationId, 'assistant', replyText);
 
     // Step 7: Return response

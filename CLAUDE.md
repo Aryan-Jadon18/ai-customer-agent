@@ -50,6 +50,9 @@ Copy `backend/.env.example` to `backend/.env` and fill in:
 - See `saas_mvp_implementation_plan.txt` for the full SaaS roadmap
 - See `shopify_ai_support_mvp_requirements.txt` for MVP requirements
 - Order data is currently mocked in `orderService.js` — real Shopify API integration is a future milestone
+- AI model: `gpt-4o-mini`, `max_tokens: 100`
+- Single fallback response: `"Hi. What do you need help with?"` (used only when OpenAI fails or returns empty)
+- Order context is injected into the system prompt only when `orderData` is non-null
 
 ## Conventions
 - No TypeScript — plain JavaScript throughout

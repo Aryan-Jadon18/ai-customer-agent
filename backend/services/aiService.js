@@ -11,19 +11,19 @@ const openai = new OpenAI({
  * @returns {string} AI-generated response
  */
 async function generateResponse(message, orderData = null) {
-  let systemPrompt = `You are a professional ecommerce support agent.
+  let systemPrompt = `You are a professional ecommerce customer support agent.
 
 Rules:
 - Be direct and helpful
 - No unnecessary greetings
 - No generic filler like 'I appreciate you contacting us'
-- Answer based on user intent
-- If user says 'hello' → respond briefly and ask what they need
-- If user asks for help → ask a specific follow-up question
+- Keep responses short (1–2 sentences)
+- If user says 'hello' → ask what they need
+- If user says 'help' → ask clarifying question
+- Only use order data if provided
+- If data is missing → say you will check with support`;
 
-Keep responses short and useful.`;
-
-  // Add order context if available
+  // Add order context only when order data is available
   if (orderData) {
     systemPrompt += `
 
@@ -36,7 +36,8 @@ Order Information:
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
+      model: 'gpt-4o-mini',
+      max_tokens: 100,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: message }
@@ -45,21 +46,14 @@ Order Information:
 
     const response = completion.choices[0].message.content;
 
-    // Only use fallback if response is empty
     if (!response || response.trim() === '') {
-      return 'I apologize, but I couldn\'t generate a response. Please try rephrasing your question.';
+      return 'Hi. What do you need help with?';
     }
 
-    return response;
+    return response.trim();
   } catch (error) {
     console.error('OpenAI API Error:', error.message);
-
-    // Use fallback only when OpenAI fails
-    if (orderData) {
-      return `Your order ${orderData.orderId} is ${orderData.status} and will be delivered in ${orderData.deliveryDate}. You can track it here: ${orderData.trackingLink}`;
-    } else {
-      return 'I apologize, but I\'m having trouble processing your request right now. Please try again in a moment.';
-    }
+    return 'Hi. What do you need help with?';
   }
 }
 
