@@ -28,9 +28,14 @@ const handleChat = async (req, res) => {
 
     if (orderInfo.isOrderQuery) {
       if (orderInfo.orderId) {
-        // Order query with ID — fetch data and let AI respond
-        const orderData = getOrderDetails(orderInfo.orderId, orderInfo.email);
-        replyText = await generateResponse(message, orderData);
+        // Order query with ID — fetch real Shopify data and let AI respond
+        const orderData = await getOrderDetails(orderInfo.orderId, orderInfo.email, storeId);
+
+        if (!orderData) {
+          replyText = "I couldn't find your order. Please check your order ID or email.";
+        } else {
+          replyText = await generateResponse(message, orderData);
+        }
       } else {
         // Order query without ID — skip AI, ask for order ID directly
         replyText = 'Please share your order ID or the email used for the order so I can check.';
