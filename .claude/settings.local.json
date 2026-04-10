@@ -9,7 +9,9 @@
       "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Where is my order?\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
       "Bash(curl -s -X POST http://localhost:3000/api/chat -H \"Content-Type: application/json\" -d \"{\\\\\"storeId\\\\\":\\\\\"store_001\\\\\",\\\\\"message\\\\\":\\\\\"Track my shipment\\\\\",\\\\\"customer\\\\\":{\\\\\"email\\\\\":\\\\\"test@example.com\\\\\",\\\\\"name\\\\\":\\\\\"Test\\\\\"}}\")",
       "Bash(npx kill-port:*)",
-      "Bash(curl -s http://localhost:3000/health)"
+      "Bash(curl -s http://localhost:3000/health)",
+      "Bash(node -e \"require\\('axios'\\); console.log\\('axios ok'\\)\")",
+      "Bash(npm install:*)"
     ]
   }
 }
