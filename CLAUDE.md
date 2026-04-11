@@ -97,15 +97,19 @@ npm run dev    # nodemon watch mode
 - Shopify credentials live only in `backend/.env`
 
 ## Current State
-- Shopify OAuth implemented, stores table auto-created on boot
-- Real Shopify order fetching via `GET /admin/api/2023-10/orders.json`
+- Shopify OAuth fully tested end-to-end with real dev store (`support-saas-ai.myshopify.com`)
+- Real Shopify order fetching working — confirmed with order `#1001`
+- `stores` table populated with real access token from OAuth
 - Hallucination guard: AI never called for order queries without a valid orderId
 - `axios` added as dependency for Shopify API calls
-- Chat flow fully tested and working (cases: hello, help, order with ID, order without ID)
+- Chat flow fully tested and working (cases: hello, help, order with ID, order without ID, order not found)
+- ngrok used for local tunnel during dev (`ngrok http 3000`) — URL changes each session, update `.env` + Shopify app settings each time
+- Shopify app: `support-saas-ai` on store `support-saas-ai.myshopify.com`
+- Protected customer data access approved in Partner Dashboard (required for orders API)
+- `deliveryDate` is hardcoded to `"2–5 business days"` — Shopify doesn't expose estimated delivery on basic plan
 
 ## Next Steps (from roadmap)
-- Test OAuth flow end-to-end with a real Shopify dev store
-- Replace mock `deliveryDate` in orderService with real data when available
+- Add fulfillment + tracking to test orders so tracking link appears in responses
 - See `saas_mvp_implementation_plan.txt` for full roadmap
 
 ## Conventions

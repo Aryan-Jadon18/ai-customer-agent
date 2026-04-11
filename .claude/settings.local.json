@@ -13,7 +13,10 @@
       "Bash(node -e \"require\\('axios'\\); console.log\\('axios ok'\\)\")",
       "Bash(npm install:*)",
       "Bash(ngrok http:*)",
-      "Bash(curl -s http://localhost:4040/api/tunnels)"
+      "Bash(curl -s http://localhost:4040/api/tunnels)",
+      "Bash(node -e \"require\\('dotenv'\\).config\\(\\); const pool = require\\('./config/db'\\); pool.execute\\('SELECT id, storeId, shop, LEFT\\(accessToken,20\\) as token_preview, createdAt FROM stores'\\).then\\(\\([r]\\) => { console.table\\(r\\); process.exit\\(0\\); }\\).catch\\(e => { console.log\\('ERROR:', e.message\\); process.exit\\(1\\); }\\)\")",
+      "Bash(node -e ':*)",
+      "WebSearch"
     ]
   }
 }
