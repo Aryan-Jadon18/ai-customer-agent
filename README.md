@@ -1,127 +1,155 @@
-Initially the SaaS is designed for shopify stores.
----
-Week 1
-Shopify OAuth integration
-Database schema
-Basic backend
+# Shopify AI Support Agent
 
-Week 2
-AI response engine
-Knowledge base ingestion
-Chat widget
+**Automate customer support for your Shopify store using AI + real order data.**
 
-Week 3
-Admin dashboard
-Human escalation
-First internal testing
-=============================================
-Prompts:
----
-1st: 
-Create a Node.js + Express backend project structure using JavaScript (no TypeScript).
-
-Folder structure:
-
-/backend
-  /controllers
-  /routes
-  /services
-  /models
-  /config
-  server.js
-
-Requirements:
-- Use express
-- Use dotenv
-- Setup basic server in server.js
-- Add JSON middleware
-- Add a test route GET /health that returns "OK"
-
-Keep code minimal and clean.
+Your customers ask questions. This agent answers them instantly — pulling live order data directly from your store, no hallucinations, no generic chatbot replies.
 
 ---
 
-2nd:
-Create a POST /api/chat route in Express.
+## Demo
 
-Requirements:
-- Accept JSON body:
-  {
-    "storeId": "string",
-    "message": "string",
-    "customer": {
-      "email": "string",
-      "name": "string"
-    }
-  }
+![Chat Widget Demo](./assets/widget.png)
+> *Widget running on a local test page*
 
-- Create controller: chatController.js
-- Route file: chatRoutes.js
-- Return dummy response:
-  {
-    "reply": "This is a test AI response"
-  }
-
-- Connect route to server.js
-
-Keep separation of routes and controllers.
 ---
-Create an AI service using OpenAI API.
 
-Requirements:
-- Create /services/aiService.js
-- Function: generateResponse(message)
-- Use OpenAI API
-- Prompt:
-  "You are an ecommerce support agent. Answer clearly."
+## What It Does
 
-- Return AI-generated text
+A customer types "Where is my order?" on your storefront. The agent:
 
-Update chatController:
-- call generateResponse()
-- return real AI reply instead of dummy
+1. Detects it's an order query
+2. Asks for the order ID if missing
+3. Fetches the real order from Shopify
+4. Responds in 1–2 sentences with the actual status
 
-Use async/await and handle errors.
+No fake data. No "I'll look into that for you." Just answers.
+
 ---
-4th prompt:
-Setup MySQL connection in Node.js.
 
-Requirements:
-- Create config/db.js
-- Use mysql2 package
-- Connect using environment variables
+## Features
 
-Create tables:
-- conversations
-- messages
+- **AI responses** — powered by GPT-4o-mini, short and direct
+- **Real Shopify order data** — fetches live from your store via API
+- **Hallucination guard** — AI never makes up order info it doesn't have
+- **Smart order detection** — knows when a message is order-related
+- **Chat widget** — floating button, drop-in on any storefront
+- **Conversation history** — all messages stored in MySQL
 
-Create model functions to:
-- save user message
-- save AI response
-
-Update chatController:
-- store both messages in DB
 ---
-5th prompt: 
-Enhance chat logic:
 
-If message contains:
-- "order"
-- "tracking"
-- "delivery"
+## Try It Locally
 
-Then:
-- call mock function getOrderDetails()
+### 1. Start the backend
 
-Create service:
-- /services/orderService.js
+```bash
+cd backend
+node server.js
+```
 
-Return dummy order:
-{
-  orderId: "1234",
-  status: "Shipped",
-  delivery: "2 days"
-}
+You should see:
+```
+Server listening on http://localhost:3000
+```
 
-Include this data in AI prompt.
+### 2. Open the chat widget
+
+Open this file in your browser (double-click it):
+```
+widget/chat.html
+```
+
+### 3. Try these messages
+
+| Message | Expected response |
+|---|---|
+| `Hello` | Asks what you need |
+| `I need help` | Asks what kind of help |
+| `Where is my order?` | Asks for order ID |
+| `Where is my order 1001?` | Returns real order status from Shopify |
+
 ---
+
+## Example Conversations
+
+**Order query without ID:**
+> Customer: "Where is my order?"
+> Agent: "Please share your order ID or the email used for the order so I can check."
+
+**Order query with ID:**
+> Customer: "Where is my order 1001?"
+> Agent: "Your order #1001 has been paid and is scheduled for delivery within 2–5 business days."
+
+**General query:**
+> Customer: "I need help"
+> Agent: "Sure. Is this about an order, return, or product?"
+
+---
+
+## Setup
+
+### For Developers
+
+```bash
+# Clone the repo
+git clone <your-repo-url>
+cd ai-customer-agent/backend
+
+# Install dependencies
+npm install
+
+# Configure environment
+cp .env.example .env
+# Fill in your keys in .env
+
+# Start server
+node server.js
+```
+
+**Required `.env` values:**
+```
+OPENAI_API_KEY=
+DB_HOST=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+SHOPIFY_API_KEY=
+SHOPIFY_API_SECRET=
+SHOPIFY_REDIRECT_URI=
+```
+
+### For Store Owners
+
+1. Install the app by visiting:
+   ```
+   https://YOUR_SERVER_URL/auth/shopify?shop=your-store.myshopify.com
+   ```
+
+2. Approve the permissions on Shopify
+
+3. Add the widget to your storefront:
+   ```html
+   <script src="YOUR_SERVER_URL/widget/chat.js"></script>
+   ```
+
+---
+
+## Tech Stack
+
+- **Backend** — Node.js + Express
+- **AI** — OpenAI GPT-4o-mini
+- **Database** — MySQL
+- **Shopify** — OAuth + Orders API
+- **Widget** — Vanilla JS, no frameworks
+
+---
+
+## Screenshots
+
+![Chat Widget](./assets/widget.png)
+![Order Response](./assets/conversation.png)
+
+---
+
+## Want this on your store?
+
+Reach out — happy to set it up.
