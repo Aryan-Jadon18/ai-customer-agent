@@ -44,6 +44,10 @@ jspm_packages/
 # Yarn Integrity file
 .yarn-integrity
 
+# Claude AI files
+CLAUDE.md
+.claudeignore
+
 # IDE
 .vscode/
 .idea/
