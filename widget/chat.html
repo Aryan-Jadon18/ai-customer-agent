@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Widget Test</title>
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body style="font-family: sans-serif; padding: 40px; background: #f9fafb;">
+  <h2>Chat Widget Test Page</h2>
+  <p>Click the blue button at the bottom right to open the chat.</p>
+
+  <!-- Widget HTML -->
+  <button id="chat-toggle">💬</button>
+
+  <div id="chat-box">
+    <div id="chat-header">Support</div>
+    <div id="chat-messages"></div>
+    <div id="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Type a message..." />
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>

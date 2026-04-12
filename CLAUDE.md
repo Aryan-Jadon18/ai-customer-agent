@@ -107,6 +107,14 @@ npm run dev    # nodemon watch mode
 - Shopify app: `support-saas-ai` on store `support-saas-ai.myshopify.com`
 - Protected customer data access approved in Partner Dashboard (required for orders API)
 - `deliveryDate` is hardcoded to `"2–5 business days"` — Shopify doesn't expose estimated delivery on basic plan
+- Chat widget built and tested (`widget/`) — vanilla JS, no frameworks, connects to backend
+- CORS enabled on backend (`cors` package) so widget can call API from file:// or any origin
+
+## Widget (`widget/`)
+- `chat.html` — test page, open directly in browser
+- `chat.js` — all widget logic (toggle, send, display)
+- `chat.css` — minimal styles
+- Hardcoded `storeId` and customer in `chat.js` — update before deploying to a real store
 
 ## Next Steps (from roadmap)
 - Add fulfillment + tracking to test orders so tracking link appears in responses
